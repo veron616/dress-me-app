@@ -426,3 +426,30 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Dress me: React build output and local credentials
+# React / Node
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+**/service-account*.json
+**/serviceAccount*.json
+**/firebase-adminsdk*.json
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local IDE and OS files
+.idea/
+.DS_Store
+Thumbs.db
