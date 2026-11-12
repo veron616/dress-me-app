@@ -1,0 +1,64 @@
+@DressMe_HostAddress = http://localhost:5041
+
+
+###
+GET https://localhost:7230/api/weather?lat=57.63&lon=39.87
+
+###
+POST https://localhost:7230/api/wardrobe
+Content-Type: application/json
+
+{
+  "type": "Толстовка",
+  "color": "Серый",
+  "season": "Autumn",
+  "minTemp": 10,
+  "maxTemp": 18,
+  "imageUrl": "http://example.com/hoodie.jpg",
+  "photoTakenAt": "2026-10-15T14:22:10Z"
+}
+
+
+###
+GET https://localhost:7230/api/wardrobe
+
+
+###
+DELETE https://localhost:7230/api/wardrobe/2emjuPF5hJ69n1uU8y0B
+
+
+###
+GET https://localhost:7230/api/wardrobe
+
+
+###
+GET https://localhost:7230/api/outfits/today
+
+
+###
+GET https://localhost:7230/api/outfits/week
+
+###
+POST https://localhost:7230/api/notifications/register
+Content-Type: application/json
+
+{
+  "fcmToken": "test-token",
+  "latitude": 57.63,
+  "longitude": 39.87
+}
+
+
+###
+PUT https://localhost:7230/api/notifications/settings
+Content-Type: application/json
+
+{
+  "morningNotificationsEnabled": true,
+  "seasonAlertsEnabled": true,
+  "weeklyRemindersEnabled": true
+}
+
+###
+POST https://localhost:7230/api/notifications/test-morning?lat=57.63&lon=39.87
+
