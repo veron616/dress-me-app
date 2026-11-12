@@ -1,0 +1,25 @@
+# Секреты и ключи (КРИТИЧНО)
+firebase-key.json
+*firebase-adminsdk*.json
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Node.js / React / Vite
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Системные файлы
+.DS_Store
+Thumbs.db
