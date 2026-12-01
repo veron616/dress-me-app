@@ -1,6 +1,6 @@
 import { auth } from '../firebase';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'https://localhost:7230/api';
+const API_BASE = '/api';
 
 async function getAuthHeaders(isJson = true) {
   const headers = {};

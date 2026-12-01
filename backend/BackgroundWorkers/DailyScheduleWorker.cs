@@ -19,7 +19,7 @@ public class DailyScheduleWorker(
                 logger.LogError(ex, "Ошибка при выполнении фоновой рассылки уведомлений.");
             }
 
-            await Task.Delay(TimeSpan.FromMinutes(30), stoppingToken);
+            //await Task.Delay(TimeSpan.FromMinutes(30), stoppingToken);
         }
     }
 

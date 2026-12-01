@@ -20,11 +20,15 @@ public static class DependencyInjection
     public static IServiceCollection AddNotificationServices(this IServiceCollection services, IConfiguration config)
     {
         var credentialsPath = config["Firebase:CredentialsPath"];
-        if (FirebaseApp.DefaultInstance is null && !string.IsNullOrWhiteSpace(credentialsPath) && File.Exists(credentialsPath))
+        var fullPath = !string.IsNullOrWhiteSpace(credentialsPath)
+            ? Path.GetFullPath(credentialsPath, AppContext.BaseDirectory)
+            : null;
+
+        if (FirebaseApp.DefaultInstance is null && fullPath is not null && File.Exists(fullPath))
         {
             FirebaseApp.Create(new AppOptions
             {
-                Credential = GoogleCredential.FromFile(credentialsPath)
+                Credential = GoogleCredential.FromFile(fullPath)
             });
         }
 
@@ -69,19 +73,21 @@ public static class DependencyInjection
         var projectId = config["Firebase:ProjectId"]
             ?? throw new InvalidOperationException("Не задан Firebase:ProjectId.");
         var credentialsPath = config["Firebase:CredentialsPath"];
+        var fullPath = !string.IsNullOrWhiteSpace(credentialsPath)
+            ? Path.GetFullPath(credentialsPath, AppContext.BaseDirectory)
+            : null;
 
         services.AddSingleton(_ =>
         {
             var builder = new FirestoreDbBuilder
             {
                 ProjectId = projectId,
-                // Перевод запросов с бинарного gRPC (HTTP/2) на обычный HTTPS REST (HTTP/1.1)
                 GrpcAdapter = RestGrpcAdapter.Default
             };
 
-            if (!string.IsNullOrWhiteSpace(credentialsPath) && File.Exists(credentialsPath))
+            if (fullPath is not null && File.Exists(fullPath))
             {
-                builder.CredentialsPath = credentialsPath;
+                builder.CredentialsPath = fullPath;
             }
 
             return builder.Build();
